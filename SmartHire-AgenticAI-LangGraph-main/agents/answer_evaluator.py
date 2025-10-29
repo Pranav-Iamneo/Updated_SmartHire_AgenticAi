@@ -2,14 +2,13 @@ import os
 import json
 import re
 import google.generativeai as genai
-from sentence_transformers import SentenceTransformer, util
 from dotenv import load_dotenv
 from state import CandidateState
+from utils.semantic_search import evaluate_semantic_similarity
 
 load_dotenv()
 genai.configure(api_key=os.getenv("GEMINI_API_KEY_4"))
 gemini_model = genai.GenerativeModel("gemini-2.0-flash")
-sbert_model = SentenceTransformer("all-MiniLM-L6-v2")
 
 def clean_json_response(text: str) -> str:
     """Clean Gemini JSON response"""
@@ -21,14 +20,18 @@ def clean_json_response(text: str) -> str:
 
 def evaluate_answer(question: dict, student_answer: str) -> dict:
     """Evaluate a single answer"""
-    
+
     if question["type"] == "concept":
-        # Use SBERT for concept questions
-        embeddings = sbert_model.encode([question["reference_answer"], student_answer])
-        similarity = util.pytorch_cos_sim(embeddings[0], embeddings[1]).item()
-        score = round(similarity * 10, 2)
-        feedback = f"Semantic similarity: {similarity:.2f}"
-        
+        # Use semantic search for concept questions
+        evaluation = evaluate_semantic_similarity(
+            question["reference_answer"],
+            student_answer
+        )
+        return {
+            "score": evaluation["score"],
+            "feedback": evaluation["feedback"]
+        }
+
     else:  # code questions
         # Use Gemini for code evaluation
         prompt = f"""
@@ -46,7 +49,7 @@ Student Answer: {student_answer}
             feedback = result.get("feedback", "No feedback")
         except:
             score, feedback = 0.0, "Evaluation failed"
-    
+
     return {"score": score, "feedback": feedback}
 
 def evaluate_answers(state: CandidateState) -> CandidateState:

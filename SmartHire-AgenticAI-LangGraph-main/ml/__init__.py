@@ -2,37 +2,39 @@
 ML Module - Machine Learning Components for SmartHire
 
 This module contains all ML-related components including:
-- Model training utilities (ml.training)
-- ML agent predictors (ml.agents)
-- Training datasets (ml/data/)
+- Model training and prediction (ml.training)
+- Training utilities (ml.training)
 - Trained models (ml/models/)
+
+ML Prediction Nodes:
+  The actual ML prediction nodes are located in:
+  - ml.training.predict_experience: Experience level prediction
+  - ml.training.score_resume: Resume quality scoring
 """
 
-# Import main agents
-from .agents.experience_predictor import train_experience_model, predict_experience
-from .agents.resume_scorer import train_resume_score_model, predict_resume_score
-
-# Import training utilities
+# Import training utilities and prediction nodes
 from .training.train_models import main as train_all_models
+from .training.predict_experience import predict_experience, train_experience_model
+from .training.score_resume import predict_resume_score, train_resume_score_model
 
 __all__ = [
-    # Experience prediction
-    'train_experience_model',
+    # Prediction nodes
     'predict_experience',
-    # Resume scoring
-    'train_resume_score_model',
     'predict_resume_score',
-    # Training utilities
+    # Training functions
+    'train_experience_model',
+    'train_resume_score_model',
     'train_all_models',
 ]
 
-__version__ = '1.0.0'
+__version__ = '2.0.0'
 __doc__ = """
 ML Module - Machine Learning Components for SmartHire
 
-Submodules:
-    - agents: ML predictor agents (experience_predictor, resume_scorer)
-    - training: Model training utilities and scripts
-    - data: Training datasets and data files
-    - models: Trained model files (generated after training)
+Architecture:
+    - training/: ML prediction nodes and training utilities
+      - predict_experience: Experience level prediction node
+      - score_resume: Resume scoring node
+      - train_models: Training orchestration script
+    - models/: Trained model files (generated after training)
 """

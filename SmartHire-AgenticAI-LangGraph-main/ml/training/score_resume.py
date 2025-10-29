@@ -1,14 +1,16 @@
+"""
+Resume Scoring Node
+Scores resume quality (0-10) using ML model.
+"""
+
 import pandas as pd
 import joblib
 import os
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-
-# Import state from parent directory
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
 from state import CandidateState
+
 
 def train_resume_score_model():
     """Train resume scoring model using the uploaded dataset"""
@@ -82,6 +84,7 @@ def train_resume_score_model():
     except Exception as e:
         print(f"❌ Error training resume score model: {str(e)}")
         return False
+
 
 def predict_resume_score(state: CandidateState) -> CandidateState:
     """Predict resume score using ML model or rule-based fallback"""
@@ -170,6 +173,7 @@ def predict_resume_score(state: CandidateState) -> CandidateState:
         state["resume_score"] = 5.0
 
     return state
+
 
 # Auto-train model if this file is run directly
 if __name__ == "__main__":

@@ -3,17 +3,17 @@
 Training script for SmartHire ML models
 Run this script to pre-train the models before using the application
 
-This script uses the training functions from ml/agents/
+This script uses the training functions from ml/training/
 """
 
 import os
 import sys
 
-# Add parent directory to path to import agents
+# Add parent directory to path to import training modules
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
 
-from ml.agents.experience_predictor import train_experience_model
-from ml.agents.resume_scorer import train_resume_score_model
+from ml.training.predict_experience import train_experience_model
+from ml.training.score_resume import train_resume_score_model
 
 def main():
     """Train all ML models"""

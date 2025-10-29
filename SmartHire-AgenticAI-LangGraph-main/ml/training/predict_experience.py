@@ -1,14 +1,16 @@
+"""
+Experience Level Prediction Node
+Predicts candidate experience level (Junior/Mid-level/Senior) using ML model.
+"""
+
 import pandas as pd
 import joblib
 import os
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
-
-# Import state from parent directory
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
 from state import CandidateState
+
 
 def train_experience_model():
     """Train experience level model using the uploaded dataset"""
@@ -81,6 +83,7 @@ def train_experience_model():
         print(f"❌ Error training model: {str(e)}")
         return False
 
+
 def predict_experience(state: CandidateState) -> CandidateState:
     """Predict candidate experience level using ML model or rule-based fallback"""
 
@@ -151,6 +154,7 @@ def predict_experience(state: CandidateState) -> CandidateState:
         state["current_step"] = "experience_predicted"
 
     return state
+
 
 # Auto-train model if this file is run directly
 if __name__ == "__main__":

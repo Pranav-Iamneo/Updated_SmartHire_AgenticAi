@@ -2,14 +2,14 @@ import os
 import unittest
 import pandas as pd
 from state import CandidateState
-from agents.resume_parser import parse_resume
-from ml.agents.experience_predictor import train_experience_model, predict_experience
-from ml.agents.resume_scorer import train_resume_score_model, predict_resume_score
-from agents.job_fit_analyzer import analyze_job_fit
-from agents.question_generator import generate_questions
-from agents.answer_evaluator import evaluate_answers
+from nodes.parse_resume import parse_resume
+from ml.training.predict_experience import train_experience_model, predict_experience
+from ml.training.score_resume import train_resume_score_model, predict_resume_score
+from nodes.analyze_job_fit import analyze_job_fit
+from nodes.generate_questions import generate_questions
+from nodes.evaluate_answers import evaluate_answers
 from utils.pdf_extractor import extract_text_from_pdf
-from workflow import create_workflow
+from graph import create_workflow
 from dotenv import load_dotenv
 
 load_dotenv()
