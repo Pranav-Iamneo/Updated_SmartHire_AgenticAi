@@ -1,6 +1,6 @@
 import time
 import streamlit as st
-from workflow import app
+from graph import app
 from state import CandidateState
 
 def run_workflow_with_progress(initial_state: CandidateState):

@@ -3,7 +3,7 @@ import pandas as pd
 import json
 import os
 from workflow_runner import run_workflow_with_progress
-from workflow import evaluation_app
+from graph import evaluation_app
 from state import CandidateState
 from utils.pdf_extractor import extract_text_from_pdf
 
